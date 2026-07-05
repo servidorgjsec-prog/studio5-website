@@ -19,7 +19,7 @@ BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "studio5.db"
 
 PHONE = os.getenv("STUDIO5_PHONE", "+1 (407) 288-4145")
-EMAIL = os.getenv("STUDIO5_PUBLIC_EMAIL", "info@studio5interiors.com")
+EMAIL = os.getenv("STUDIO5_PUBLIC_EMAIL", "contact@studiofiveservices.com")
 WHATSAPP_NUMBER = os.getenv("STUDIO5_WHATSAPP", "14072884145")
 ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "studio5admin")
 
