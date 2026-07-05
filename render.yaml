@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: studio5-interiors
+    env: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app"
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        value: studio5admin
+      - key: STUDIO5_PHONE
+        value: "+1 (407) 288-4145"
+      - key: STUDIO5_PUBLIC_EMAIL
+        value: "info@studio5interiors.com"
+      - key: STUDIO5_WHATSAPP
+        value: "14072884145"
