@@ -59,6 +59,7 @@ def init_db():
 
 def send_email_notification(data):
     if not (SMTP_HOST and SMTP_USER and SMTP_PASSWORD and EMAIL_TO):
+        print("Email not sent: missing SMTP configuration")
         return False
 
     msg = EmailMessage()
@@ -79,12 +80,15 @@ Message:
 Date: {datetime.now().strftime('%m/%d/%Y %I:%M %p')}
 """)
 
-    with smtplib.SMTP(SMTP_HOST, SMTP_PORT) as server:
-        server.starttls()
-        server.login(SMTP_USER, SMTP_PASSWORD)
-        server.send_message(msg)
-
-    return True
+    try:
+        with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=10) as server:
+            server.starttls()
+            server.login(SMTP_USER, SMTP_PASSWORD)
+            server.send_message(msg)
+        return True
+    except Exception as exc:
+        print("Email send error:", exc)
+        return False
 
 @app.route("/health")
 def health():
@@ -128,17 +132,27 @@ def estimate():
     with sqlite3.connect(DB_PATH) as conn:
         conn.execute(
             "INSERT INTO estimates (name, phone, email, address, service, message, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-            (data["name"], data["phone"], data["email"], data["address"], data["service"], data["message"], "New", datetime.now().isoformat(timespec="seconds"))
+            (
+                data["name"],
+                data["phone"],
+                data["email"],
+                data["address"],
+                data["service"],
+                data["message"],
+                "New",
+                datetime.now().isoformat(timespec="seconds")
+            )
         )
         conn.commit()
 
-    try:
-        sent = send_email_notification(data)
-    except Exception as exc:
-        sent = False
-        print("Email notification failed:", exc)
+    sent = send_email_notification(data)
 
-    flash("Request sent successfully. We will contact you shortly." if sent else "Request saved successfully. Email delivery will be activated after email configuration.", "success")
+    flash(
+        "Request sent successfully. We will contact you shortly."
+        if sent
+        else "Request saved successfully. Email delivery will be activated after email configuration.",
+        "success"
+    )
     return redirect(url_for("index") + "#estimate")
 
 @app.route("/admin")
@@ -155,4 +169,8 @@ def admin():
 
 if __name__ == "__main__":
     init_db()
-    app.run(host="0.0.0.0", port=int(os.getenv("PORT", "5000")), debug=os.getenv("FLASK_DEBUG", "0") == "1")
+    app.run(
+        host="0.0.0.0",
+        port=int(os.getenv("PORT", "5000")),
+        debug=os.getenv("FLASK_DEBUG", "0") == "1"
+    )
