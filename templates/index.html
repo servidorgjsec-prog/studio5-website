@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="google" content="notranslate">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Studio 5 Interiors & Services LLC</title>
-    <meta name="description" content="Premium interior design, remodeling and home improvement services across Central Florida.">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=12">
+    <title>Studio Five Services</title>
+    <meta name="description" content="Premium remodeling, decoration and home improvement services across Central Florida.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=13">
 </head>
 <body>
     <main class="page" id="home">
         <section class="top-visual">
-            <img src="{{ url_for('static', filename='images/studio5_top_visual.png') }}" alt="Studio 5 homepage">
+            <img src="{{ url_for('static', filename='images/studio5_top_visual.png') }}" alt="Studio Five Services homepage">
 
             <a class="hotspot nav-home" href="#home" aria-label="Home"></a>
             <a class="hotspot nav-services" href="#services" aria-label="Services"></a>
@@ -21,9 +21,9 @@
             <a class="hotspot nav-contact" href="#contact" aria-label="Contact"></a>
 
             <a class="hotspot hs-estimate" href="#estimate" aria-label="Request a free estimate"></a>
-            <a class="hotspot hs-call" href="tel:+14072884145" aria-label="Call Studio 5"></a>
+            <a class="hotspot hs-call" href="tel:+14072884145" aria-label="Call Studio Five"></a>
             <a class="hotspot hs-whatsapp" href="https://wa.me/{{ whatsapp_number }}" target="_blank" aria-label="Open WhatsApp"></a>
-            <a class="hotspot hs-top-phone" href="tel:+14072884145" aria-label="Call Studio 5"></a>
+            <a class="hotspot hs-top-phone" href="tel:+14072884145" aria-label="Call Studio Five"></a>
             <a class="hotspot hs-top-call" href="tel:+14072884145" aria-label="Call now"></a>
         </section>
 
@@ -101,91 +101,90 @@
     </main>
 
     <section id="services" class="services-gallery-section">
-    <div class="services-hero">
-        <p class="eyebrow">Services</p>
-        <h1>Our Recent Projects</h1>
-        <p>Explore a collection of completed remodeling, decorating and interior transformation services.</p>
-    </div>
-
-    <div class="gallery-toolbar">
-        <div>
-            <span class="toolbar-label">Browse Services</span>
-            <strong>{{ project_images|length }} Photos</strong>
+        <div class="services-hero">
+            <p class="eyebrow">Services</p>
+            <h1>Our Recent Projects</h1>
+            <p>Explore a collection of completed remodeling, decorating and interior transformation services.</p>
         </div>
-        <div class="toolbar-actions">
-            <button type="button" class="view-btn active">Grid</button>
-            <button type="button" class="view-btn" id="startSlideshow">Slideshow</button>
+
+        <div class="gallery-toolbar">
+            <div>
+                <span class="toolbar-label">Browse Services</span>
+                <strong>{{ project_images|length }} Photos</strong>
+            </div>
+            <div class="toolbar-actions">
+                <button type="button" class="view-btn active">Grid</button>
+                <button type="button" class="view-btn" id="startSlideshow">Slideshow</button>
+            </div>
         </div>
-    </div>
 
-    <div class="project-gallery">
-        {% for image in project_images %}
-        <button class="project-photo" type="button" data-index="{{ loop.index0 }}" aria-label="Open project photo {{ loop.index }}">
-            <img src="{{ url_for('static', filename=image) }}" alt="Studio 5 completed service photo {{ loop.index }}" loading="lazy">
-        </button>
-        {% endfor %}
-    </div>
-
-    <div class="gallery-note">
-        <div class="note-icon">▣</div>
-        <div>
-            <h3>Transforming Spaces. Creating Experiences.</h3>
-            <p>Every project is a reflection of quality, detail and design.</p>
+        <div class="project-gallery">
+            {% for image in project_images %}
+            <button class="project-photo" type="button" data-index="{{ loop.index0 }}" aria-label="Open project photo {{ loop.index }}">
+                <img src="{{ url_for('static', filename=image) }}" alt="Studio Five completed service photo {{ loop.index }}" loading="lazy">
+            </button>
+            {% endfor %}
         </div>
+
+        <div class="gallery-note">
+            <div class="note-icon">▣</div>
+            <div>
+                <h3>Transforming Spaces. Creating Experiences.</h3>
+                <p>Every project is a reflection of quality, detail and design.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="lightbox" id="projectLightbox" aria-hidden="true">
+        <button class="lightbox-close" type="button" aria-label="Close gallery">×</button>
+        <button class="lightbox-arrow lightbox-prev" type="button" aria-label="Previous photo">‹</button>
+        <figure>
+            <img id="lightboxImage" src="" alt="Studio Five project photo">
+            <figcaption id="lightboxCounter">1 / 1</figcaption>
+        </figure>
+        <button class="lightbox-arrow lightbox-next" type="button" aria-label="Next photo">›</button>
     </div>
-</section>
 
-<div class="lightbox" id="projectLightbox" aria-hidden="true">
-    <button class="lightbox-close" type="button" aria-label="Close gallery">×</button>
-    <button class="lightbox-arrow lightbox-prev" type="button" aria-label="Previous photo">‹</button>
-    <figure>
-        <img id="lightboxImage" src="" alt="Studio 5 project photo">
-        <figcaption id="lightboxCounter">1 / 1</figcaption>
-    </figure>
-    <button class="lightbox-arrow lightbox-next" type="button" aria-label="Next photo">›</button>
-</div>
-
-<section id="projects" class="content-section alt">
+    <section id="projects" class="content-section alt">
         <p class="eyebrow">Projects</p>
         <h1>Designed to Impress. Built to Last.</h1>
         <p class="section-text">Kitchen remodels, bathroom upgrades, living spaces, exterior care, pool areas and complete home improvement services across Central Florida.</p>
     </section>
 
     <section id="about" class="content-section light">
-        <p class="eyebrow">About Studio 5</p>
+        <p class="eyebrow">About Studio Five</p>
         <h1>Where Design Meets Craftsmanship.</h1>
-        <p class="section-text">Studio 5 Interiors & Services LLC provides design consulting, remodeling, project management, material acquisition, coordination with subcontractors and property maintenance across Orlando and Central Florida.</p>
+        <p class="section-text">Studio Five Services provides remodeling, decoration, project management, material acquisition, coordination with subcontractors and property maintenance across Orlando and Central Florida.</p>
     </section>
 
     <section id="estimate" class="estimate-section">
         <p class="eyebrow">Request a Free Estimate</p>
         <h1>Tell Us About Your Project</h1>
 
-        {% with messages = get_flashed_messages(with_categories=true) %}
-          {% if messages %}
-            {% for category, message in messages %}
-              <div class="alert {{ category }}">{{ message }}</div>
-            {% endfor %}
-          {% endif %}
-        {% endwith %}
+        <form method="POST" action="https://formsubmit.co/contact@studiofiveservices.com" class="form">
+            <input type="hidden" name="_subject" value="New Estimate Request - Studio Five Services">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value="https://studiofiveservices.com/#estimate">
 
-        <form method="POST" action="{{ url_for('estimate') }}" class="form">
-            <input name="name" placeholder="Full name *" required>
-            <input name="phone" placeholder="Phone number *" required>
-            <input name="email" type="email" placeholder="Email address">
-            <input name="address" placeholder="Project address">
-            <select name="service">
+            <input name="Full Name" placeholder="Full name *" required>
+            <input name="Phone" placeholder="Phone number *" required>
+            <input name="Email" type="email" placeholder="Email address">
+            <input name="Project Address" placeholder="Project address">
+
+            <select name="Service">
                 <option value="">Select a service</option>
                 {% for service in services %}
                 <option>{{ service }}</option>
                 {% endfor %}
             </select>
-            <textarea name="message" placeholder="Tell us about your project"></textarea>
+
+            <textarea name="Message" placeholder="Tell us about your project"></textarea>
             <button type="submit">Send Request</button>
         </form>
     </section>
 
     <a class="whatsapp-fixed" href="https://wa.me/{{ whatsapp_number }}" target="_blank">WhatsApp</a>
-<script src="{{ url_for('static', filename='js/gallery.js') }}?v=12"></script>
+    <script src="{{ url_for('static', filename='js/gallery.js') }}?v=13"></script>
 </body>
 </html>
